@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "Campus Lost and Found Portal API",
+    "description": "Ordered API checks for registration, authentication, items, claims and admin access. Run against a test database only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "ownerToken", "value": "" },
+    { "key": "claimantToken", "value": "" },
+    { "key": "ownerEmail", "value": "" },
+    { "key": "claimantEmail", "value": "" },
+    { "key": "itemId", "value": "" },
+    { "key": "claimId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 Health check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Health responds successfully', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "02 Register owner (creates unique test account)",
+      "event": [
+        { "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('ownerEmail', `owner-${Date.now()}@example.test`);"] } },
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Registration succeeds', () => pm.response.to.have.status(201));", "const body = pm.response.json();", "pm.test('Returns a student token', () => { pm.expect(body.token).to.be.a('string'); pm.expect(body.user.role).to.eql('student'); });", "pm.collectionVariables.set('ownerToken', body.token);"] } }
+      ],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Test Owner\",\"email\":\"{{ownerEmail}}\",\"password\":\"OwnerTestPass123!\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/register" }
+    },
+    {
+      "name": "03 Login owner",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Login succeeds', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('ownerToken', pm.response.json().token);"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"{{ownerEmail}}\",\"password\":\"OwnerTestPass123!\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" }
+    },
+    {
+      "name": "04 Invalid login",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Invalid credentials are rejected', () => pm.response.to.have.status(401));"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"{{ownerEmail}}\",\"password\":\"WrongTestPassword!\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" }
+    },
+    {
+      "name": "05 Get current user",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Current user is returned', () => pm.response.to.have.status(200));", "pm.test('Returned account matches test owner', () => pm.expect(pm.response.json().user.email).to.eql(pm.collectionVariables.get('ownerEmail')));"] } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }], "url": "{{baseUrl}}/api/auth/me" }
+    },
+    {
+      "name": "06 List and search items",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Item search succeeds', () => pm.response.to.have.status(200));", "pm.test('Response contains an items array', () => pm.expect(pm.response.json().items).to.be.an('array'));"] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items?q=wallet" }
+    },
+    {
+      "name": "07 Unauthorized access (expected 401)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Protected route rejects a missing token', () => pm.response.to.have.status(401));"] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+    },
+    {
+      "name": "08 Create item (stores itemId)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Item is created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('itemId', pm.response.json().item._id);"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }], "body": { "mode": "formdata", "formdata": [{ "key": "title", "value": "Test umbrella", "type": "text" }, { "key": "type", "value": "found", "type": "text" }, { "key": "category", "value": "Other", "type": "text" }, { "key": "description", "value": "Blue umbrella found during the automated test.", "type": "text" }, { "key": "location", "value": "Test Hall", "type": "text" }, { "key": "date", "value": "2026-11-28", "type": "text" }] }, "url": "{{baseUrl}}/api/items" }
+    },
+    {
+      "name": "09 Retrieve created item (persistence check)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created item can be retrieved', () => pm.response.to.have.status(200));", "pm.test('Stored item title matches', () => pm.expect(pm.response.json().item.title).to.eql('Test umbrella'));"] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items/{{itemId}}" }
+    },
+    {
+      "name": "10 Update created item",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Owner can update own item', () => pm.response.to.have.status(200));"] } }],
+      "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"description\":\"Updated description for the automated test.\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/items/{{itemId}}" }
+    },
+    {
+      "name": "11 Invalid item data",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Invalid listing is rejected', () => pm.response.to.have.status(400));"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/items" }
+    },
+    {
+      "name": "12 Register claimant (creates unique test account)",
+      "event": [
+        { "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('claimantEmail', `claimant-${Date.now()}@example.test`);"] } },
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Claimant registration succeeds', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('claimantToken', pm.response.json().token);"] } }
+      ],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Test Claimant\",\"email\":\"{{claimantEmail}}\",\"password\":\"ClaimantTestPass123!\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/register" }
+    },
+    {
+      "name": "13 Submit claim (stores claimId)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Claim is submitted', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('claimId', pm.response.json().claim._id);"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{claimantToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"itemId\":\"{{itemId}}\",\"message\":\"I can identify a unique mark on this umbrella.\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/claims" }
+    },
+    {
+      "name": "14 Review claim as listing owner",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Owner can approve the claim', () => pm.response.to.have.status(200));", "pm.test('Claim is approved', () => pm.expect(pm.response.json().claim.status).to.eql('approved'));"] } }],
+      "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"status\":\"approved\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/claims/{{claimId}}/status" }
+    },
+    {
+      "name": "15 Student cannot access admin statistics (expected 403)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Student is denied admin access', () => pm.response.to.have.status(403));"] } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }], "url": "{{baseUrl}}/api/admin/stats" }
+    },
+    {
+      "name": "16 Delete test item",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Owner can delete own test item', () => pm.response.to.have.status(200));"] } }],
+      "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }], "url": "{{baseUrl}}/api/items/{{itemId}}" }
+    }
+  ]
+}

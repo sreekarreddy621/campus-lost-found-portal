@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: campusfind
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: IMAGE_STORAGE
+        value: gridfs
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@campus.edu
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_SETUP_CONFIRM
+        value: "false"
