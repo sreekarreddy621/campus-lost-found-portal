@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Lost and Found Portal — Project Report</title>
+<style>
+@page{size:A4;margin:25.4mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;color:#111;background:#fff}
+body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.5;text-align:justify}
+.page{position:relative;min-height:245mm;padding-bottom:13mm;break-after:page;page-break-after:always}
+.page:last-child{break-after:auto;page-break-after:auto}
+h1{font-size:16pt;line-height:1.25;text-align:left;margin:0 0 12pt}
+h2{font-size:14pt;line-height:1.25;text-align:left;margin:14pt 0 6pt}
+h3{font-size:12pt;text-align:left;margin:10pt 0 4pt}
+p{margin:0 0 8pt} ul,ol{margin:3pt 0 10pt 20pt;padding:0} li{margin-bottom:4pt}
+table{width:100%;border-collapse:collapse;margin:8pt 0 12pt;font-size:10pt;line-height:1.25}
+th,td{border:1px solid #555;padding:5pt;vertical-align:top} th{background:#e9eef3;text-align:left}
+code{font-family:Consolas,"Courier New",monospace;font-size:9.5pt}
+.small{font-size:10pt}.muted{color:#444}.center{text-align:center}.left{text-align:left}
+.footer{position:absolute;bottom:0;left:0;right:0;padding-top:4pt;border-top:1px solid #999;text-align:center;font-size:9pt}
+.cover{text-align:center;padding-top:7mm}.cover h1{text-align:center;font-size:22pt;margin:8pt 0}
+.wordmark{margin:4mm auto 5mm;color:#102d43;font-family:Arial,sans-serif;font-weight:bold;font-size:24pt}
+.wordmark span{color:#078f92}.cover-details{margin:8mm auto;width:90%;text-align:left}
+.cover img{display:block;width:148mm;max-height:84mm;object-fit:contain;margin:5mm auto}
+.rule{border:0;border-top:1px solid #82909a;margin:10pt 0}
+.callout{border-left:3px solid #078f92;background:#f1f7f7;padding:7pt 10pt;margin:8pt 0}
+.diagram{display:block;width:100%;height:auto;margin:6pt auto}.figure{margin:8pt auto 10pt;text-align:center}
+.figure img{max-width:100%;object-fit:contain}.figure-caption{font-size:10pt;text-align:center;margin-top:4pt}
+.toc td{border:0;border-bottom:1px dotted #888;padding:4pt 2pt}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}img,svg,table,.callout{break-inside:avoid;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<section class="page cover">
+<div class="wordmark">Campus<span>Find</span></div>
+<p class="center"><strong>SAI UNIVERSITY</strong><br>School of Computing and Data Science<br>B.Tech Computer Science<br>Academic Year 2026–2027</p>
+<hr class="rule"><p class="center"><strong>WEB TECHNOLOGY AND INTERNET PROGRAMMING<br>INDIVIDUAL PROJECT</strong></p>
+<h1>CAMPUS LOST AND FOUND PORTAL</h1>
+<p class="center"><em>A responsive, database-driven portal for reporting and recovering belongings on campus</em></p>
+<div class="figure"><img src="../screenshots/homepage-local.png" alt="Actual local CampusFind homepage"><div class="figure-caption">CampusFind home page — local application screenshot</div></div>
+<div class="cover-details">
+<p><strong>Submitted by:</strong> ______________________________________________</p>
+<p><strong>Roll number:</strong> ____________________ &nbsp; <strong>Section:</strong> ____________________</p>
+<p><strong>Submitted to:</strong> ______________________________________________</p>
+<p><strong>Department:</strong> School of Computing and Data Science</p>
+<p><strong>Institution:</strong> Sai University</p><p><strong>Academic session:</strong> 2026–2027</p>
+</div>
+<p class="center small muted">Prepared 28 November 2026 · Draft pending student details and final production verification</p>
+<div class="footer">Campus Lost and Found Portal | Page 1</div></section>
+
+<section class="page">
+<h1>CERTIFICATE</h1>
+<p>This is to certify that the project report entitled <strong>“Campus Lost and Found Portal”</strong> has been prepared and submitted by the student named below, a B.Tech Third Semester student, as part of the Web Technology and Internet Programming course. The work presented in this report is based on the project carried out under the guidance of the course faculty.</p>
+<p><strong>Student name:</strong> ______________________________________________</p><p><strong>Roll number:</strong> ____________________ &nbsp; <strong>Section:</strong> ____________________</p><br><br>
+<p>Faculty signature: ______________________________________________</p><p>Faculty name: _________________________________________________</p><p>Date: ________________________________________________________</p>
+<hr class="rule"><h1>DECLARATION</h1>
+<p>I declare that the project entitled <strong>“Campus Lost and Found Portal”</strong> was completed as an individual Web Technology and Internet Programming project. Sources used in the implementation and report are acknowledged. I understand that I must review and be able to explain the submitted code, results, and design decisions.</p><br>
+<p>Student signature: _____________________________________________</p><p>Date: ________________________________________________________</p>
+<div class="callout small">The signature fields are intentionally blank for authentic student and faculty signatures.</div>
+<div class="footer">Campus Lost and Found Portal | Page 2</div></section>
+
+<section class="page">
+<h1>ACKNOWLEDGEMENT</h1>
+<p>I would like to thank the course faculty and the School of Computing and Data Science at Sai University for providing the project brief and learning context for this work. The project offered an opportunity to apply frontend development, REST API design, database modelling, authentication, testing, and deployment concepts in one application.</p>
+<p>I also acknowledge the official documentation and tools listed in the references. Their guidance was used to understand the APIs, libraries, database, and hosting platform used in the project.</p>
+<p>This report records the implementation and test results available as of 28 November 2026. It distinguishes local test results from production verification so that the submission does not imply that an unverified check has passed.</p><br><br><br>
+<p class="left">Student name: ______________________________________________</p><p class="left">Roll number: _______________________________________________</p>
+<div class="footer">Campus Lost and Found Portal | Page 3</div></section>
+
+<section class="page">
+<h1>ABSTRACT</h1>
+<p>Students may lose personal belongings across classrooms, libraries, laboratories, dining areas, and other campus spaces. A person who finds an item may not know how to locate its owner. CampusFind is a responsive web portal designed to make these reports easier to publish, search, and resolve. Students can register, sign in, create lost or found listings with optional images, search and filter listings, submit claims, and track their reports and claims. Listing owners can review claims, while administrators can moderate listings and claims and view basic statistics. A duplicate-item alert checks an item name, category, and location before a report is submitted.</p>
+<p>The application uses HTML5, CSS3, and vanilla JavaScript in the browser, with a Node.js and Express REST API, Mongoose models, and MongoDB persistence. Passwords are hashed with bcrypt, protected routes use JWT authentication and role checks, and image uploads use GridFS in the production configuration so they do not depend on Render’s temporary local disk. The project includes a Postman collection and automated API checks.</p>
+<p>Local verification on 28 November 2026 passed 38 API smoke checks, 16 Postman CLI requests with 21 assertions, and 13 browser checks; a local seed run created and verified ten sample items. Production verification is still pending: the first Render build succeeded, but the service could not connect to Atlas until Render’s outbound ranges are added to the Atlas access list.</p>
+<p><strong>Keywords:</strong> lost and found, campus portal, Express, MongoDB, REST API, JWT, GridFS, Postman</p>
+<hr class="rule"><h1>TABLE OF CONTENTS</h1>
+<table class="toc">
+<tr><td>Certificate and Declaration</td><td>2</td></tr><tr><td>Acknowledgement</td><td>3</td></tr><tr><td>Abstract</td><td>4</td></tr>
+<tr><td>1. Introduction</td><td>5</td></tr><tr><td>2. Objectives and Scope</td><td>6</td></tr><tr><td>3. Hardware and Software Requirements</td><td>7</td></tr>
+<tr><td>4. Technologies Used</td><td>8</td></tr><tr><td>5. System Design and Architecture</td><td>9–12</td></tr><tr><td>6. Implementation</td><td>13–16</td></tr>
+<tr><td>7. Screenshots and Results</td><td>17–18</td></tr><tr><td>8. Testing</td><td>19–20</td></tr><tr><td>9. Conclusion and Future Scope</td><td>21</td></tr><tr><td>10. References and AI-use Disclosure</td><td>22</td></tr>
+</table><div class="footer">Campus Lost and Found Portal | Page 4</div></section>
+
+<section class="page">
+<h1>CHAPTER 1: INTRODUCTION</h1>
+<h2>1.1 Project Overview</h2>
+<p>CampusFind is a web application for a university community. It provides a shared board for lost and found reports and a structured way for students to contact the person who reported an item. A student can browse public listings, use search and filters, register or log in, submit a report, and manage their own listings and claims. A listing owner can review a claim and mark it approved or rejected. An administrator can manage listings and claims and view counts for users, items, and pending claims.</p>
+<p>The browser interface is served by the Express application. Browser JavaScript calls JSON REST endpoints for application data and uses a multipart request when an image is attached. The API validates requests and applies authentication and authorization checks before changing protected data. Mongoose maps the application’s user, item, and claim models to MongoDB collections.</p>
+<h2>1.2 Problem Statement</h2>
+<p>Informal lost-property notices can be fragmented across chats, physical boards, and word of mouth. These channels make it hard to search older reports, identify the current status of an item, or follow up on a recovery request. This project addresses that need with a searchable campus-focused board and a claim workflow that gives each report an owner and a reviewable status.</p>
+<h2>1.3 Project Scope</h2>
+<p>The current scope includes student and administrator roles, account registration and sign-in, lost and found reports, optional JPEG/PNG/WebP image uploads, keyword/category/type/location filters, duplicate alerts, claims, personal dashboards, administration, and basic statistics. The system does not verify student identity against a university directory, deliver email or SMS notifications, or guarantee item ownership. Production availability and database connectivity remain subject to completion of the Atlas network allowlist.</p>
+<div class="footer">Campus Lost and Found Portal | Page 5</div></section>
+
+<section class="page">
+<h1>CHAPTER 2: OBJECTIVES AND SCOPE</h1>
+<h2>2.1 Objectives</h2>
+<ol><li>Build a responsive interface for browsing and reporting campus lost and found items.</li><li>Provide registration, login, logout, and protected student and administrator access.</li><li>Store users, listings, and claims in MongoDB using validated Mongoose models.</li><li>Support search, category, location, and listing-type filters, with a duplicate-item alert.</li><li>Allow students to submit and track claims and allow listing owners or administrators to review them.</li><li>Test the REST API and browser interface using repeatable local checks and document genuine results.</li></ol>
+<h2>2.2 Intended Users</h2>
+<table><tr><th>User</th><th>Purpose</th><th>Access</th></tr><tr><td>Student</td><td>Search listings, report a lost or found item, claim an item, and manage personal activity.</td><td>Public browsing plus authenticated student actions.</td></tr><tr><td>Listing owner</td><td>Review claims submitted for an item they reported and update their own listing.</td><td>Authenticated; server checks ownership.</td></tr><tr><td>Administrator</td><td>Review all listings and claims, moderate listings, and view basic statistics.</td><td>Authenticated admin role.</td></tr></table>
+<h2>2.3 Main Features Implemented</h2>
+<p>The source implements a recently reported item board, registration and login, client-side logout, protected API routes, lost/found report creation, optional image upload, item details, search and filters, personal listings and claim tracking, claim review, administrator moderation, and statistics. Duplicate-item alerts compare an item title, category, and location against open listings and return up to five possible matches for review.</p>
+<p>Testing evidence in Chapter 8 is local evidence. A production Atlas connection and live service checks are not marked complete until the deployment is healthy.</p>
+<div class="footer">Campus Lost and Found Portal | Page 6</div></section>
+
+<section class="page">
+<h1>CHAPTER 3: HARDWARE AND SOFTWARE REQUIREMENTS</h1>
+<h2>3.1 Hardware Requirements</h2>
+<p>The project can be developed and used on a modern 64-bit laptop or desktop with a dual-core processor, at least 4 GB of memory, and an internet connection for package installation and cloud access. These are general recommended requirements; the laptop’s exact processor and memory were not recorded.</p>
+<h2>3.2 Software Requirements</h2>
+<table><tr><th>Software</th><th>Use in the project</th></tr>
+<tr><td>Windows and PowerShell</td><td>Development environment and command-line administration.</td></tr>
+<tr><td>Node.js 20 or later and npm</td><td>JavaScript runtime, dependencies, and scripts. Local checks used Node.js 24.21.0; Render selected Node.js 26.13.1 based on the package engine.</td></tr>
+<tr><td>MongoDB Community / MongoDB Atlas</td><td>Local development and intended hosted persistence. A free M0 cluster was provisioned; Render access awaits Atlas allowlisting.</td></tr>
+<tr><td>Microsoft Edge</td><td>Local browser checks and responsive screenshot capture.</td></tr>
+<tr><td>Git, GitHub CLI, Atlas CLI, Render CLI</td><td>Version control, repository authorization, database configuration, and cloud service management.</td></tr>
+<tr><td>Postman CLI</td><td>Local execution of the Postman collection; version 1.95.0 was used.</td></tr></table>
+<h2>3.3 Functional and Non-functional Requirements</h2>
+<p><strong>Functional:</strong> authentication, reporting, uploads, search/filter, item details, claims, dashboards, moderation, and statistics. <strong>Non-functional:</strong> responsive layout, clear feedback, server-side authorization, hashed passwords, input limits, safe search patterns, secure headers, request rate limits, and persistent image storage in the production configuration.</p>
+<div class="footer">Campus Lost and Found Portal | Page 7</div></section>
+
+<section class="page">
+<h1>CHAPTER 4: TECHNOLOGIES USED</h1>
+<h2>4.1 Frontend Technologies</h2>
+<p>The interface uses semantic HTML5, CSS3, and vanilla JavaScript ES6+. HTML supplies the application structure and forms. CSS provides the responsive navy, teal, and white visual design. JavaScript handles DOM updates, form events, Fetch API requests, authentication state, item rendering, dashboard interactions, and server messages. System fonts and local icons avoid a required external font or icon service.</p>
+<h2>4.2 Backend Technologies</h2>
+<p>Node.js runs an Express.js server. Express serves the static frontend, parses JSON and form data, applies middleware, exposes REST endpoints, and routes errors into consistent JSON responses. bcryptjs hashes passwords; jsonwebtoken signs and verifies JWTs; Multer processes optional multipart image uploads; Helmet adds security headers; CORS is configured for same-origin and explicitly allowed origins; express-rate-limit limits API request volume.</p>
+<h2>4.3 Database</h2>
+<p>MongoDB stores users, items, and claims. Mongoose defines validation, references, timestamps, unique constraints, and indexes. Items have a text index on title, description, and location. Claims have a unique item-and-claimant index to prevent duplicate claims by the same student.</p>
+<h2>4.4 Development Tools and Libraries</h2>
+<p>Git and GitHub track source code. The repository is private. The Render CLI manages the free Singapore web service; Atlas CLI manages the M0 cluster and access rules. The Postman collection and official Postman CLI exercise the REST interface. npm scripts cover development, local seeding, one-time administrator creation, and API smoke checks.</p>
+<div class="footer">Campus Lost and Found Portal | Page 8</div></section>
+
+<section class="page">
+<h1>CHAPTER 5: SYSTEM DESIGN AND ARCHITECTURE</h1><h2>5.1 System Architecture</h2>
+<svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="CampusFind architecture">
+<defs><marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#27465b"/></marker></defs>
+<rect x="20" y="90" width="165" height="115" rx="12" fill="#eaf3f6" stroke="#16364d" stroke-width="2"/><text x="102" y="126" text-anchor="middle" font-size="18" font-family="Arial" font-weight="bold">Student / Admin</text><text x="102" y="154" text-anchor="middle" font-size="15" font-family="Arial">Browser UI</text><text x="102" y="179" text-anchor="middle" font-size="13" font-family="Arial">HTML · CSS · JS</text>
+<rect x="296" y="75" width="190" height="145" rx="12" fill="#e8f5f3" stroke="#087f83" stroke-width="2"/><text x="391" y="112" text-anchor="middle" font-size="18" font-family="Arial" font-weight="bold">Express Server</text><text x="391" y="143" text-anchor="middle" font-size="15" font-family="Arial">REST API + middleware</text><text x="391" y="169" text-anchor="middle" font-size="13" font-family="Arial">JWT · validation · roles</text><text x="391" y="194" text-anchor="middle" font-size="13" font-family="Arial">Multer · GridFS images</text>
+<rect x="579" y="90" width="160" height="115" rx="12" fill="#f0f3f8" stroke="#16364d" stroke-width="2"/><text x="659" y="126" text-anchor="middle" font-size="18" font-family="Arial" font-weight="bold">MongoDB</text><text x="659" y="154" text-anchor="middle" font-size="15" font-family="Arial">Mongoose models</text><text x="659" y="179" text-anchor="middle" font-size="13" font-family="Arial">Users · Items · Claims</text>
+<line x1="185" y1="147" x2="292" y2="147" stroke="#27465b" stroke-width="3" marker-end="url(#a1)"/><text x="238" y="134" text-anchor="middle" font-size="12" font-family="Arial">HTTPS / fetch</text>
+<line x1="486" y1="147" x2="575" y2="147" stroke="#27465b" stroke-width="3" marker-end="url(#a1)"/><text x="530" y="134" text-anchor="middle" font-size="12" font-family="Arial">Mongoose</text>
+<text x="380" y="270" text-anchor="middle" font-size="13" font-family="Arial" fill="#444">Render hosts the service; Atlas is the intended hosted data store.</text></svg>
+<p>The browser loads the same-origin HTML, stylesheet, and JavaScript from Express. Browser actions call API routes. Middleware and route handlers authenticate protected requests, validate inputs, apply ownership or role checks, and use Mongoose for persistent reads and writes. Production image bytes are stored in MongoDB GridFS and served from a dedicated image route.</p>
+<p>Render’s free web service and MongoDB Atlas M0 were selected for a low-cost student demonstration. At the report date, the Render build had succeeded but its server process could not connect to Atlas because the outbound CIDR ranges were not on the Atlas access list.</p>
+<div class="footer">Campus Lost and Found Portal | Page 9</div></section>
+
+<section class="page">
+<h1>CHAPTER 5: SYSTEM DESIGN AND ARCHITECTURE</h1><h2>5.2 Data Flow / Workflow</h2>
+<svg class="diagram" viewBox="0 0 760 425" role="img" aria-label="CampusFind workflow">
+<defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#27465b"/></marker></defs>
+<g font-family="Arial" text-anchor="middle">
+<rect x="260" y="12" width="240" height="45" rx="10" fill="#eaf3f6" stroke="#16364d"/><text x="380" y="40" font-size="16">Browse and search listings</text>
+<rect x="260" y="92" width="240" height="45" rx="10" fill="#e8f5f3" stroke="#087f83"/><text x="380" y="120" font-size="16">Register / sign in</text>
+<rect x="260" y="172" width="240" height="45" rx="10" fill="#eaf3f6" stroke="#16364d"/><text x="380" y="200" font-size="16">Enter lost/found report</text>
+<polygon points="380,242 480,285 380,328 280,285" fill="#fff5df" stroke="#99742c"/><text x="380" y="281" font-size="14">Similar open listing?</text><text x="380" y="301" font-size="12">name + category + place</text>
+<rect x="260" y="350" width="240" height="45" rx="10" fill="#e8f5f3" stroke="#087f83"/><text x="380" y="378" font-size="16">Save listing to MongoDB</text>
+<rect x="20" y="272" width="190" height="56" rx="10" fill="#f0f3f8" stroke="#16364d"/><text x="115" y="296" font-size="14">Review possible matches</text><text x="115" y="315" font-size="12">then continue if appropriate</text>
+<rect x="550" y="272" width="190" height="56" rx="10" fill="#f0f3f8" stroke="#16364d"/><text x="645" y="296" font-size="14">Student submits claim</text><text x="645" y="315" font-size="12">for an open item</text>
+<rect x="550" y="350" width="190" height="56" rx="10" fill="#e8f5f3" stroke="#087f83"/><text x="645" y="374" font-size="14">Owner / admin reviews</text><text x="645" y="393" font-size="12">approve or reject</text></g>
+<g stroke="#27465b" stroke-width="2.5" fill="none" marker-end="url(#a2)"><line x1="380" y1="57" x2="380" y2="88"/><line x1="380" y1="137" x2="380" y2="168"/><line x1="380" y1="217" x2="380" y2="238"/><line x1="280" y1="285" x2="214" y2="285"/><line x1="380" y1="328" x2="380" y2="346"/><line x1="500" y1="372" x2="546" y2="372"/></g>
+<text x="238" y="275" text-anchor="middle" font-size="12" font-family="Arial">possible match</text></svg>
+<p>The workflow begins with public browsing. Reporting and claim submission require a student account. Before a report is saved, the browser can request duplicate candidates based on title, category, and location. The student reviews matches and can proceed with a new listing. A claim is accepted only for an open item and cannot be filed by its owner. The owner or administrator can approve or reject the claim. Approval marks the item claimed and rejects other pending claims for the item.</p>
+<p>These rules are enforced by API routes, not only by the visual interface. Dashboards call authenticated endpoints to show a student’s own listings and claims or administrator-wide records.</p>
+<div class="footer">Campus Lost and Found Portal | Page 10</div></section>
+
+<section class="page">
+<h1>CHAPTER 5: SYSTEM DESIGN AND ARCHITECTURE</h1><h2>5.3 Database Design</h2>
+<svg class="diagram" viewBox="0 0 760 350" role="img" aria-label="CampusFind collection relationships">
+<defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#27465b"/></marker></defs>
+<rect x="25" y="68" width="210" height="230" rx="10" fill="#eaf3f6" stroke="#16364d" stroke-width="2"/><rect x="275" y="68" width="210" height="230" rx="10" fill="#e8f5f3" stroke="#087f83" stroke-width="2"/><rect x="525" y="68" width="210" height="230" rx="10" fill="#f0f3f8" stroke="#16364d" stroke-width="2"/>
+<g font-family="Arial"><text x="130" y="98" text-anchor="middle" font-size="18" font-weight="bold">User</text><text x="45" y="130" font-size="13">_id · name · email</text><text x="45" y="154" font-size="13">password hash · role</text><text x="45" y="178" font-size="13">timestamps</text>
+<text x="380" y="98" text-anchor="middle" font-size="18" font-weight="bold">Item</text><text x="295" y="130" font-size="13">_id · title · type</text><text x="295" y="154" font-size="13">category · description</text><text x="295" y="178" font-size="13">location · date · status</text><text x="295" y="202" font-size="13">image · reportedBy</text><text x="295" y="226" font-size="13">timestamps</text>
+<text x="630" y="98" text-anchor="middle" font-size="18" font-weight="bold">Claim</text><text x="545" y="130" font-size="13">_id · item · claimant</text><text x="545" y="154" font-size="13">message · status</text><text x="545" y="178" font-size="13">timestamps</text></g>
+<line x1="235" y1="210" x2="270" y2="210" stroke="#27465b" stroke-width="2.5" marker-end="url(#a3)"/><line x1="235" y1="240" x2="520" y2="240" stroke="#27465b" stroke-width="2.5" marker-end="url(#a3)"/><line x1="485" y1="268" x2="520" y2="268" stroke="#27465b" stroke-width="2.5" marker-end="url(#a3)"/>
+<text x="250" y="198" font-size="11" font-family="Arial">reports</text><text x="360" y="234" font-size="11" font-family="Arial">submits</text><text x="498" y="258" font-size="11" font-family="Arial">for item</text></svg>
+<p><strong>Users:</strong> name, unique normalized email, password hash, role, and timestamps. Password is excluded from ordinary reads. <strong>Items:</strong> title, lost/found type, category, description, campus location, event date, optional image reference, status, reporting user, and timestamps. <strong>Claims:</strong> item reference, claimant reference, message, status, and timestamps.</p>
+<p>A user can report many items and submit many claims. An item can receive many claims. Mongoose references are populated when related records are needed. The database enforces a unique email and a unique item/claimant pair. Item title, description, and location have a text index. Status fields use enumerated values to limit invalid states.</p>
+<p>In local development, image files can be stored under an ignored uploads directory. In production configuration, the image reference points to a GridFS object in Atlas, so uploads can persist across service restarts.</p>
+<div class="footer">Campus Lost and Found Portal | Page 11</div></section>
+
+<section class="page">
+<h1>CHAPTER 5: SYSTEM DESIGN AND ARCHITECTURE</h1><h2>5.4 Module Description</h2>
+<table><tr><th>Module</th><th>Responsibilities</th><th>API area</th></tr>
+<tr><td>Authentication</td><td>Register, sign in, return current user, protect routes with JWT and role checks.</td><td><code>/api/auth</code></td></tr>
+<tr><td>Listings</td><td>Create, list, search, filter, retrieve, update, delete reports; find duplicate candidates.</td><td><code>/api/items</code></td></tr>
+<tr><td>Images</td><td>Validate optional images and store/retrieve using local disk or GridFS.</td><td><code>/api/images</code></td></tr>
+<tr><td>Claims</td><td>Submit claims, list student/owner claims, approve or reject a claim.</td><td><code>/api/claims</code></td></tr>
+<tr><td>Student dashboard</td><td>Present personal listings and claim activity; send owner actions to protected routes.</td><td>Items and claims endpoints</td></tr>
+<tr><td>Administration</td><td>Count users/items/claims, list records, moderate item status, and review claims.</td><td><code>/api/admin</code></td></tr></table>
+<p>The browser interface is organized around the home board, item cards and details, account forms, report form, student activity views, and administrator controls. These views are driven by API responses rather than a separate hard-coded catalogue. A small set of sample records is available through the local development seed script.</p>
+<p>Route-level authorization defines who can change data. A student can edit or delete their own listing. An administrator can moderate any listing. A claim can be reviewed by the item owner or an administrator. The admin router applies authentication and an admin-role check before its subroutes run.</p>
+<div class="footer">Campus Lost and Found Portal | Page 12</div></section>
+
+<section class="page">
+<h1>CHAPTER 6: IMPLEMENTATION</h1><h2>6.1 Frontend Implementation</h2>
+<p>The HTML document is served from <code>public/index.html</code> and loads <code>public/css/style.css</code> and <code>public/js/app.js</code> using paths relative to the public folder. The page includes navigation, a campus-focused hero, listing search and filter controls, item cards, authentication and report forms, and dashboard areas. CSS uses a consistent navy, teal, and white palette, responsive grids, clear control sizes, rounded surfaces, and mobile layout rules.</p>
+<p>Browser JavaScript handles events such as opening account/report forms, validating required input, submitting Fetch API requests, updating the current view, showing messages, and maintaining the session token. Item results are rendered from API responses. The public board can be searched by keyword and filtered by type, category, and location. The app also presents listing details and claim actions where the user has permission.</p>
+<p>The layout was checked at desktop width and a 390-pixel mobile viewport. Chapter 7 includes actual local screenshots. The browser run recorded 13 checks, including asset loading, login/register modes, report form and admin dashboard visibility, mobile layout, and console/network checks.</p>
+<h2>Asset Path and Design Fix</h2>
+<p>The page references its stylesheet and script with paths that resolve from the served <code>public/index.html</code>. The CSS and JavaScript remain in their expected subfolders. Browser checks confirmed that both assets loaded and the designed interface rendered instead of plain unstyled markup.</p>
+<div class="footer">Campus Lost and Found Portal | Page 13</div></section>
+
+<section class="page">
+<h1>CHAPTER 6: IMPLEMENTATION</h1><h2>6.2 Backend Implementation</h2>
+<p><code>server.js</code> configures Express, Helmet, same-origin and explicit-origin CORS, JSON and form parsing, API rate limiting, static file serving, health checking, route mounting, and error handling. API errors are returned as JSON. Input validation checks required values, email format, listing type, file size, and image type. Search input is escaped before use in a regular expression and its length is bounded.</p>
+<p>Authentication endpoints hash new passwords with bcrypt and issue signed JWTs. Middleware reads a bearer token, verifies signature and expiration, loads the user, and attaches role information. Admin routes require an admin role. Sensitive actions also check listing ownership, so client controls alone cannot authorize changes.</p>
+<p>Item routes support duplicate detection, public search, authenticated creation, owner/admin update, and owner/admin deletion. Claim routes prevent self-claims and repeated claims through a unique index. On approval, the item becomes claimed and other pending claims for the same item are rejected. Admin routes return counts and provide listing and claim moderation.</p>
+<p>Uploads are limited to one JPEG, PNG, or WebP image up to 3 MB. Multer processes the request and a storage helper selects local disk or GridFS. When an item is removed, its associated image is removed where possible.</p>
+<div class="footer">Campus Lost and Found Portal | Page 14</div></section>
+
+<section class="page">
+<h1>CHAPTER 6: IMPLEMENTATION</h1><h2>6.3 Database Connectivity</h2>
+<p>The application reads its connection string from <code>MONGODB_URI</code> and refuses to start without it. Mongoose connects before the HTTP server begins listening. Local development uses a local MongoDB connection. Deployment is configured for a free Atlas M0 cluster in Singapore and a database user limited to read/write access on <code>campus_lost_found</code>.</p>
+<p>Atlas project and cluster creation succeeded. The Render service’s first build completed, but its server process exited when Atlas refused the connection because the Atlas access list is empty. Render documents the outbound ranges in the service dashboard under Connect → Outbound; those ranges still need to be added. Consequently, the project has not demonstrated a successful production Atlas connection, and its public health endpoint has not passed.</p>
+<p>Production image storage is configured for GridFS. This avoids reliance on Render’s temporary filesystem for uploads. The connection string, JWT signing secret, and admin password are stored in Render environment settings and are not committed in source code. A guarded one-time script creates the initial administrator and refuses to overwrite an existing account.</p>
+<h2>CRUD Operations</h2>
+<p>Items can be created by authenticated students, retrieved by identifier, listed and filtered, updated by owner/admin, and deleted by owner/admin. Claims are created and read by authorized users and their status can be updated by the owner/admin. The API smoke suite exercised these operations against isolated local MongoDB. Production CRUD verification remains pending until the network allowlist is complete and the deployed process starts successfully.</p>
+<div class="footer">Campus Lost and Found Portal | Page 15</div></section>
+
+<section class="page">
+<h1>CHAPTER 6: IMPLEMENTATION</h1><h2>6.4 Key Functionalities</h2>
+<ol><li><strong>Report:</strong> a signed-in student completes required fields and may attach one supported image. Server checks fields and upload limits before saving.</li>
+<li><strong>Find:</strong> a visitor searches by keyword and applies category, type, and location filters. The API returns matching open or claimed listings with the reporter’s display name.</li>
+<li><strong>Check duplicates:</strong> before saving, the app can request up to five open listings with a similar title, category, and location.</li>
+<li><strong>Claim:</strong> a student submits a message for an open item. The API rejects self-claims and duplicate item/claimant submissions.</li>
+<li><strong>Resolve:</strong> the owner or administrator approves or rejects. Approval marks the listing claimed and rejects other pending claims.</li>
+<li><strong>Moderate:</strong> an administrator views statistics and records, changes item status, or removes a listing with related claims and stored image.</li></ol>
+<h2>Security and Error Handling</h2>
+<p>Passwords are bcrypt hashes. JWTs protect student and administrator routes. Role and ownership checks run on the server. Mongoose schemas constrain types and required fields. Unique indexes protect duplicate emails and claims. Helmet, request limits, CORS rules, escaped search patterns, file size/type limits, and consistent error responses provide basic safeguards. A free demonstration configuration is not a substitute for a university identity service, moderation policy, backups, or an uptime-managed production system.</p>
+<div class="footer">Campus Lost and Found Portal | Page 16</div></section>
+
+<section class="page">
+<h1>CHAPTER 7: SCREENSHOTS AND RESULTS</h1><h2>7.1 Application Screenshot — Desktop</h2>
+<p>The image below was captured from the local application after the responsive design work. It shows branding and navigation, the hero call to action, listing search/filter controls, and the beginning of the item card grid. It is not a production screenshot; the displayed listing counts come from the local demonstration dataset.</p>
+<div class="figure"><img style="width:160mm;max-height:150mm" src="../screenshots/homepage-local.png" alt="CampusFind local desktop homepage"><div class="figure-caption">Figure 7.1: CampusFind home page at desktop width, captured from the local Express server.</div></div>
+<p>The page uses a high-contrast hero, clear actions for browsing and reporting, and a filter row above the listing cards.</p>
+<div class="footer">Campus Lost and Found Portal | Page 17</div></section>
+
+<section class="page">
+<h1>CHAPTER 7: SCREENSHOTS AND RESULTS</h1><h2>7.1 Application Screenshot — Mobile</h2>
+<p>The mobile screenshot was captured at a 390-pixel viewport. The hero content stacks vertically, the actions remain easy to tap, and summary metrics wrap into a compact two-column layout.</p>
+<div class="figure"><img style="width:76mm;max-height:174mm" src="../screenshots/homepage-mobile.png" alt="CampusFind local mobile homepage"><div class="figure-caption">Figure 7.2: CampusFind responsive home page at a 390-pixel mobile viewport.</div></div>
+<h2>7.2 Output and Results</h2>
+<p>Local checks confirmed CSS and JavaScript loading, registration/login interface modes, report form visibility, admin dashboard view, and responsive layout. API checks confirmed database-backed results in the isolated local environment. The production service is not reported as live: Render’s build succeeded, but Atlas rejected the connection before a network rule was added.</p>
+<div class="footer">Campus Lost and Found Portal | Page 18</div></section>
+
+<section class="page">
+<h1>CHAPTER 8: TESTING</h1><h2>8.1 Testing Approach</h2>
+<p>The project was checked at three local levels: an API smoke suite against an isolated MongoDB database, the Postman collection executed using the official Postman CLI, and browser checks for asset loading, page behavior, console/network errors, and responsive layout. Tests did not insert data into Atlas. The temporary validation database was removed after testing.</p>
+<h2>8.2 Test Cases</h2>
+<table><tr><th>ID</th><th>Test / input</th><th>Expected result</th><th>Actual result</th><th>Status</th></tr>
+<tr><td>TC-01</td><td>GET <code>/api/health</code></td><td>Health response succeeds.</td><td>HTTP 200; success response returned.</td><td>Pass</td></tr>
+<tr><td>TC-02</td><td>Register valid student</td><td>Create account and return token.</td><td>HTTP 201; token returned.</td><td>Pass</td></tr>
+<tr><td>TC-03</td><td>Login with valid credentials</td><td>Authenticate student.</td><td>HTTP 200; login succeeded.</td><td>Pass</td></tr>
+<tr><td>TC-04</td><td>Invalid credentials</td><td>Reject sign-in.</td><td>HTTP 401; rejected.</td><td>Pass</td></tr>
+<tr><td>TC-05</td><td>Read current user with token</td><td>Return matching student.</td><td>HTTP 200; account matched test owner.</td><td>Pass</td></tr>
+<tr><td>TC-06</td><td>Keyword search</td><td>Return items array.</td><td>HTTP 200; valid items response.</td><td>Pass</td></tr>
+<tr><td>TC-07</td><td>Create, retrieve, update, delete listing</td><td>Allow owner CRUD actions.</td><td>201 create; 200 read/update/delete.</td><td>Pass</td></tr>
+<tr><td>TC-08</td><td>Submit claim and approve as owner</td><td>Save claim and update status.</td><td>201 claim; 200 approval; item claimed.</td><td>Pass</td></tr>
+</table>
+<div class="footer">Campus Lost and Found Portal | Page 19</div></section>
+
+<section class="page">
+<h1>CHAPTER 8: TESTING</h1><h2>Additional Verified Results</h2>
+<table><tr><th>Check</th><th>Environment</th><th>Actual result</th></tr>
+<tr><td>Missing token on protected route</td><td>Local API</td><td>HTTP 401; access denied.</td></tr>
+<tr><td>Student requests admin statistics</td><td>Local API</td><td>HTTP 403; admin access denied.</td></tr>
+<tr><td>Invalid listing data</td><td>Local API</td><td>HTTP 400; listing rejected.</td></tr>
+<tr><td>API smoke suite</td><td>Local MongoDB, GridFS mode</td><td>38 checks passed; auth, listings/search/filter, image storage/retrieval, claims, permissions, and admin routes.</td></tr>
+<tr><td>Official Postman CLI collection</td><td>Postman CLI 1.95.0; local Express and MongoDB</td><td>16 requests, 21 assertions, 0 failures; 2.8 seconds, 88 ms average.</td></tr>
+<tr><td>Browser/responsive checks</td><td>Edge; desktop and 390-pixel mobile</td><td>13 checks passed; assets, forms, dashboard, mobile layout, and console/network checks.</td></tr>
+<tr><td>Dependency audit</td><td>Local npm dependency tree</td><td>0 known vulnerabilities at the time checked.</td></tr>
+<tr><td>Render build and health</td><td>Free Render / Atlas M0</td><td>Build successful; server failed because Atlas rejected the Render network address. Health check timed out. Production tests pending.</td></tr></table>
+<p class="small">The Postman CLI warned that the execution environment could not create its default user-profile log folder. It completed the local run and exited successfully. No Postman API key was used and results were not uploaded to Postman Cloud.</p>
+<p><strong>Limit:</strong> local checks do not prove production Atlas connectivity. Registration, login, uploads, claims, administration, and public API checks must be repeated against the live service after Atlas is allowlisted and deployment is healthy.</p>
+<div class="footer">Campus Lost and Found Portal | Page 20</div></section>
+
+<section class="page">
+<h1>CHAPTER 9: CONCLUSION AND FUTURE SCOPE</h1>
+<h2>9.1 Conclusion</h2>
+<p>CampusFind brings lost and found reports into a searchable university portal. The implementation joins a responsive browser interface with a REST API, MongoDB models, authentication, role-based access checks, listing and claim workflows, administration, and optional image uploads. The duplicate-item alert is an additional feature beyond the core brief. Local API, Postman CLI, and browser checks passed, and the seed script was confirmed to create ten sample items.</p>
+<p>The source is in a private GitHub repository, and a free Render service and free Atlas M0 cluster have been created. Deployment is not complete as of 28 November 2026. The Render build succeeded, but Atlas rejected the connection because the outbound ranges have not been allowlisted. This report does not claim a successful production website or production CRUD test.</p>
+<h2>9.2 Limitations</h2>
+<ul><li>Production Atlas access and live website health await the Render outbound CIDR allowlist.</li><li>The first administrator must be created through the guarded setup procedure after database connectivity is available.</li><li>There is no university directory integration, email/SMS notification, or automated identity verification.</li><li>Free hosting tiers can sleep and have limited storage; they are for demonstration, not uptime-critical use.</li><li>Ownership depends on user input and administrator moderation; the application cannot independently prove item ownership.</li></ul>
+<h2>9.3 Future Scope</h2>
+<p>Future work could integrate university identity, email notifications for claim updates, administrator audit logs, more detailed building filters, accessible image descriptions, abuse monitoring, scheduled backups, and managed hosting if continuous availability is required. A broader deployment should define privacy rules for images and retention of personal information.</p>
+<div class="footer">Campus Lost and Found Portal | Page 21</div></section>
+
+<section class="page">
+<h1>CHAPTER 10: REFERENCES</h1><h2>10.1 References</h2>
+<ol class="small">
+<li>Sai University, School of Computing and Data Science. <em>Web Technology and Internet Programming — Individual Project: Campus Lost and Found Portal</em>. Assignment brief supplied for Academic Year 2026–2027.</li>
+<li>Sai University. <em>Full Stack Development Project Report Template</em>. Report-format document supplied with the assignment.</li>
+<li>Node.js Documentation. <a href="https://nodejs.org/docs/latest/api/">https://nodejs.org/docs/latest/api/</a>. Accessed 28 November 2026.</li>
+<li>Express.js Documentation. <a href="https://expressjs.com/">https://expressjs.com/</a>. Accessed 28 November 2026.</li>
+<li>MongoDB Manual. <a href="https://www.mongodb.com/docs/">https://www.mongodb.com/docs/</a>. Accessed 28 November 2026.</li>
+<li>Mongoose Documentation. <a href="https://mongoosejs.com/docs/">https://mongoosejs.com/docs/</a>. Accessed 28 November 2026.</li>
+<li>Postman. <em>Postman CLI overview and collection runs</em>. <a href="https://learning.postman.com/docs/postman-cli/postman-cli-overview/">https://learning.postman.com/docs/postman-cli/postman-cli-overview/</a>. Accessed 28 November 2026.</li>
+<li>Render. <em>Web Services</em>. <a href="https://render.com/docs/web-services">https://render.com/docs/web-services</a>. Accessed 28 November 2026.</li>
+<li>Render. <em>Outbound IP Addresses</em>. <a href="https://render.com/docs/outbound-ip-addresses">https://render.com/docs/outbound-ip-addresses</a>. Accessed 28 November 2026.</li></ol>
+<h2>AI-use Disclosure</h2>
+<p>AI assistance (OpenAI Codex) was used for code review, styling and deployment troubleshooting, test execution support, and preparation of this report draft. The student should review the code and report, confirm every result, fill in personal details, and be prepared to explain the work independently during the project demonstration and viva.</p>
+<div class="callout small"><strong>Finalization note:</strong> Fill in the student’s name, roll number, section, and faculty name; obtain authentic signatures; update deployment and production test results; and export the final reviewed report as PDF.</div>
+<div class="footer">Campus Lost and Found Portal | Page 22</div></section>
+</body></html>

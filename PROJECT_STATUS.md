@@ -13,7 +13,8 @@ Last updated: 2026-11-28
 - Added `render.yaml` for a free Singapore Node web service with `/api/health` checks, production settings and private secret placeholders.
 - Added production GridFS image storage in Atlas; local development continues to use the `uploads/` directory.
 - Created a free Atlas M0 cluster in Singapore and a database user scoped to `readWrite` on `campus_lost_found`. The connection URI remains in encrypted temporary storage and is not in the project.
-- Installed the official Atlas, Render and GitHub CLIs. Atlas is authenticated; Render is authenticated with a workspace selected; GitHub device approval is still pending.
+- Installed the official Atlas, Render and GitHub CLIs. Atlas and Render are authenticated, and GitHub device authorization is complete.
+- Prepared a 22-page HTML project report and exported a draft PDF. Student identification and signature fields remain blank for the student and faculty to complete; production verification results also need to be added before final submission.
 
 ## Checks actually run
 
@@ -26,19 +27,23 @@ Last updated: 2026-11-28
 
 ## Deployment state
 
-- Atlas project and free M0 cluster: created; cluster is available.
-- Atlas application user: created with database-limited `readWrite` access.
-- Atlas network access: not yet configured for Render; the Render service's documented outbound ranges must be added after service creation.
-- Git: a secret-scanned initial commit exists locally; no remote yet.
-- GitHub: CLI installed; device authorization is pending; the public repository has not been created or pushed.
-- Render: CLI authenticated; workspace selected; deployment blueprint validated; no web service or public URL yet.
-- Production registration, login, uploads, claims, admin and public API checks: pending deployment.
+- Atlas project `CampusFind` and free M0 cluster `campusfind-m0` in Singapore: created and available.
+- Atlas application user: created with database-limited `readWrite` access to `campus_lost_found`.
+- Atlas access list: currently empty. The latest Render log query confirmed Atlas rejects the Render service because the service's outbound ranges have not been allowlisted. Render's dashboard must supply the exact ranges.
+- Atlas admin bootstrap: pending. A previously encrypted bootstrap bundle could not be decrypted in this Windows execution context. A temporary local IP entry used during diagnosis was removed immediately; no broad Atlas access entry remains.
+- GitHub identity `sreekarreddy621`: verified and currently authenticated through the official GitHub CLI.
+- GitHub repository: `https://github.com/sreekarreddy621/campus-lost-found-portal`, private, with `main` linked as the origin.
+- Render service: free Node service `campusfind` in Singapore, connected to the private GitHub repository and configured at `https://campusfind-hinj.onrender.com`.
+- Render build: successful. The first deployment's start failed because Atlas rejected the unlisted Render network address. The latest public health request timed out; no successful live response has been verified.
+- Postman CLI v1.95.0: installed to a temporary directory and ran the collection locally; 16 requests, 21 assertions, 0 failures. Newman also passed 16 requests and 21 assertions.
+- Local seed script: verified 10 sample listings in an isolated local MongoDB database; the temporary database was removed after testing.
+- Production registration, login, uploads, claims, admin and public API checks: pending Atlas network access and a successful deploy.
 - Production sample seed: intentionally not run; public listings should contain real reports only.
+- Render service URL: `https://campusfind-hinj.onrender.com`; currently not verified as healthy or usable.
 
 ## Remaining work
 
-1. Complete GitHub CLI browser approval, create the private repository and push the initial commit.
-2. Create the Render service from the repository with `MONGODB_URI`, a generated `JWT_SECRET`, `IMAGE_STORAGE=gridfs`, and the one-time admin credential stored in Render's private environment.
-3. Add Render egress ranges to the Atlas access list, create the initial admin through the guarded script and verify a live Atlas connection.
-4. Deploy, inspect logs and run public home/API, upload, search/filter, claims and admin checks; clean up temporary test records.
-5. Finish the official-template report with genuine test evidence, and inspect the final project ZIP.
+1. Obtain the Render service's exact outbound CIDR ranges from service details > Connect > Outbound, add them to Atlas, then redeploy and verify `/api/health`.
+2. Recover the admin bootstrap using a secure, supported path, then redeploy and verify the Atlas connection and `/api/health`.
+3. Verify production registration/login, persistent image uploads, search/filter, claims, admin and public API behavior with temporary test records; clean up the test records afterward.
+4. Finish the report draft: fill in student details, collect authentic signatures, add final production evidence, and review the report PDF and submission package against the university template.
